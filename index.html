@@ -9,7 +9,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#F0F4F8}
 
-/* HEADER */
 .hdr{border-bottom:1px solid #1e2535;padding:14px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#0B0F1A;z-index:10}
 .logo{width:28px;height:28px;border-radius:50%;border:1.5px solid #2DD4BF;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
 .logo::after{content:'';width:10px;height:1.5px;background:#F0F4F8;display:block}
@@ -17,70 +16,83 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
 .hdr-title{font-size:13px;font-weight:600;color:#2DD4BF;letter-spacing:.06em;text-transform:uppercase}
 .free-badge{margin-left:auto;font-size:10px;padding:2px 9px;border-radius:10px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);color:#2DD4BF;font-weight:500}
 
-/* LAYOUT */
-.body{display:grid;grid-template-columns:1fr 280px;min-height:calc(100vh - 57px)}
+.body{display:grid;grid-template-columns:1fr 300px;min-height:calc(100vh - 57px)}
 .main{padding:20px;display:flex;flex-direction:column;gap:13px;border-right:1px solid #1e2535}
-.side{padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:calc(100vh - 57px);position:sticky;top:57px}
+.side{padding:20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-height:calc(100vh - 57px);position:sticky;top:57px;background:#0d1220}
 
-/* FORM ELEMENTS */
-.lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4a5568;margin-bottom:6px;display:block}
-.ta{width:100%;flex:1;min-height:300px;background:#0f1521;border:1px solid #1e2535;border-radius:8px;color:#F0F4F8;font-size:13px;line-height:1.8;padding:14px 16px;resize:vertical;font-family:inherit;outline:none;transition:border-color .15s}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7a8fa6;margin-bottom:6px;display:block}
+.ta{width:100%;min-height:340px;background:#0f1521;border:1px solid #253248;border-radius:8px;color:#e8edf4;font-size:13px;line-height:1.8;padding:14px 16px;resize:vertical;font-family:inherit;outline:none;transition:border-color .15s}
 .ta:focus{border-color:#2DD4BF}
 .ta::placeholder{color:#2a3448}
-.sel{width:100%;background:#0f1521;border:1px solid #1e2535;border-radius:8px;color:#F0F4F8;font-size:13px;padding:9px 11px;outline:none;font-family:inherit;cursor:pointer;transition:border-color .15s}
+.sel{width:100%;background:#0f1521;border:1px solid #253248;border-radius:8px;color:#e8edf4;font-size:13px;padding:9px 11px;outline:none;font-family:inherit;cursor:pointer;transition:border-color .15s}
 .sel:focus{border-color:#2DD4BF}
-.sel option,.sel optgroup{background:#0B0F1A}
+.sel option,.sel optgroup{background:#0d1220}
 
-/* BUTTONS */
-.btn{width:100%;padding:11px 0;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;transition:opacity .15s,transform .1s;letter-spacing:.01em}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.btn-gen{background:#2DD4BF;color:#0B0F1A}
-.btn-gen:hover:not(:disabled){background:#25b8a7}
-.btn-dl{background:#F59E0B;color:#0B0F1A}
-.btn-dl:hover:not(:disabled){background:#d98c09}
-.btn-sec{background:#0f1521;color:#8899aa;border:1px solid #1e2535;font-size:12px;padding:8px 0;font-weight:500}
-.btn-sec:hover{border-color:#2d3748;color:#F0F4F8}
+/* BUTTONS — fixed: no width:100% on inline, use explicit sizing */
+.btn-gen{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:12px 20px;border-radius:8px;
+  background:#2DD4BF;color:#0B0F1A;
+  font-size:14px;font-weight:700;cursor:pointer;border:none;
+  font-family:inherit;transition:background .15s,transform .1s;
+  letter-spacing:.01em;
+}
+.btn-gen:hover:not(:disabled){background:#28bfad}
+.btn-gen:active:not(:disabled){transform:scale(.98)}
+.btn-gen:disabled{opacity:.4;cursor:not-allowed}
 
-/* PROGRESS */
-.prog-wrap{background:#1e2535;border-radius:4px;height:4px;overflow:hidden}
+.btn-dl{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:11px 20px;border-radius:8px;
+  background:#F59E0B;color:#0B0F1A;
+  font-size:13px;font-weight:700;cursor:pointer;border:none;
+  font-family:inherit;transition:background .15s,transform .1s;
+}
+.btn-dl:hover{background:#e08e00}
+.btn-dl:active{transform:scale(.98)}
+
+.btn-preset{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;padding:9px 14px;border-radius:7px;
+  background:#151e30;color:#c8d6e8;
+  font-size:12px;font-weight:500;cursor:pointer;
+  border:1px solid #253248;font-family:inherit;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.btn-preset:hover{border-color:#2DD4BF;color:#2DD4BF;background:#0f1e2e}
+
+.prog-wrap{background:#1a2438;border-radius:4px;height:5px;overflow:hidden}
 .prog{height:100%;background:#2DD4BF;border-radius:4px;width:0%;transition:width .4s ease}
-.status{font-size:12px;color:#4a5568;min-height:16px;text-align:center;line-height:1.4}
+.status{font-size:12px;color:#5a7090;min-height:16px;text-align:center;line-height:1.4}
 .status.ok{color:#2DD4BF}.status.err{color:#f56565}.status.warn{color:#F59E0B}
 
-/* CHUNKS */
 .chunks-row{display:none;gap:5px;flex-wrap:wrap}
-.chunk-pill{font-size:10px;padding:3px 8px;border-radius:10px;background:#1e2535;border:1px solid #2d3748;color:#4a5568;transition:all .3s;font-weight:500}
+.chunk-pill{font-size:10px;padding:3px 9px;border-radius:10px;background:#1a2438;border:1px solid #253248;color:#5a7090;transition:all .3s;font-weight:600}
 .chunk-pill.done{background:rgba(45,212,191,.15);border-color:#2DD4BF;color:#2DD4BF}
 .chunk-pill.active{background:rgba(245,158,11,.12);border-color:#F59E0B;color:#F59E0B}
-.chunk-pill.err-state{background:rgba(245,101,101,.12);border-color:#f56565;color:#f56565}
+.chunk-pill.err-pill{background:rgba(245,101,101,.12);border-color:#f56565;color:#f56565}
 
-/* AUDIO */
-.audio-wrap{display:none;flex-direction:column;gap:8px;background:#0f1521;border:1px solid #1e2535;border-radius:10px;padding:14px}
+.audio-wrap{display:none;flex-direction:column;gap:10px;background:#0f1521;border:1px solid #253248;border-radius:10px;padding:14px}
 .audio-wrap audio{width:100%;border-radius:6px}
-.audio-label{font-size:11px;color:#4a5568}
+.audio-label{font-size:11px;color:#5a7090;font-weight:500}
 
-/* VOICE CARD */
-.voice-card{background:#0f1521;border:1px solid #1e2535;border-radius:8px;padding:11px}
-.voice-name{font-size:13px;font-weight:600;color:#2DD4BF}
-.voice-desc{font-size:11px;color:#4a5568;margin-top:3px}
+.voice-card{background:#0f1521;border:1px solid #253248;border-radius:8px;padding:12px}
+.voice-name{font-size:14px;font-weight:700;color:#2DD4BF}
+.voice-desc{font-size:11px;color:#7a8fa6;margin-top:4px}
 
-/* SIDE ELEMENTS */
 .divider{border:none;border-top:1px solid #1e2535}
-.tip{font-size:11px;color:#2d3748;line-height:1.55;border-left:2px solid #1e2535;padding-left:8px}
-.tip strong{color:#4a5568;font-weight:500}
-.sec{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2d3748}
-.chars{font-size:11px;color:#4a5568;text-align:right;margin-top:4px}
+.tip{font-size:11px;color:#5a7090;line-height:1.6;border-left:2px solid #253248;padding-left:9px}
+.tip strong{color:#8aaccc;font-weight:600}
+.sec{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4a6080}
+.chars{font-size:11px;color:#5a7090;text-align:right;margin-top:4px}
 
-/* STEPS */
-.steps{display:flex;flex-direction:column;gap:7px}
-.step{display:flex;gap:9px;align-items:flex-start}
-.step-n{min-width:19px;height:19px;border-radius:50%;background:#1e2535;border:1px solid #2d3748;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;color:#4a5568;flex-shrink:0;margin-top:1px}
-.step-t{font-size:11px;color:#2d3748;line-height:1.5}
-.step-t strong{color:#4a5568;font-weight:500}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:10px;align-items:flex-start}
+.step-n{min-width:20px;height:20px;border-radius:50%;background:#1a2438;border:1px solid #2DD4BF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#2DD4BF;flex-shrink:0;margin-top:1px}
+.step-t{font-size:11px;color:#5a7090;line-height:1.55}
+.step-t strong{color:#8aaccc;font-weight:600}
 
-/* RESPONSIVE */
-@media(max-width:640px){
+@media(max-width:700px){
   .body{grid-template-columns:1fr;min-height:auto}
   .main{border-right:none;border-bottom:1px solid #1e2535}
   .side{max-height:none;position:static}
@@ -96,8 +108,6 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
 </header>
 
 <div class="body">
-
-  <!-- MAIN -->
   <div class="main">
     <div>
       <span class="lbl">Script</span>
@@ -110,22 +120,20 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
     <div class="prog-wrap"><div class="prog" id="prog"></div></div>
     <div class="status" id="status">Listo — pega el script y pulsa Generar</div>
 
-    <button class="btn btn-gen" id="btnGen" onclick="generate()">
+    <button class="btn-gen" id="btnGen" onclick="generate()">
       <i class="ti ti-wand"></i> Generar audio completo
     </button>
 
     <div class="audio-wrap" id="audioWrap">
       <span class="audio-label">Vista previa — audio completo unido</span>
       <audio id="player" controls></audio>
-      <button class="btn btn-dl" onclick="downloadAudio()">
+      <button class="btn-dl" onclick="downloadAudio()">
         <i class="ti ti-download"></i> Descargar MP3
       </button>
     </div>
   </div>
 
-  <!-- SIDEBAR -->
   <div class="side">
-
     <div>
       <span class="lbl">Voz del canal</span>
       <div class="voice-card">
@@ -164,51 +172,51 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
     <hr class="divider">
 
     <div>
-      <div class="sec" style="margin-bottom:9px">Presets Go Stillmind</div>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <button class="btn btn-sec" onclick="preset('dark')"><i class="ti ti-moon"></i> Dark Narrator</button>
-        <button class="btn btn-sec" onclick="preset('intense')"><i class="ti ti-flame"></i> Intense</button>
-        <button class="btn btn-sec" onclick="preset('calm')"><i class="ti ti-leaf"></i> Calm</button>
+      <div class="sec" style="margin-bottom:10px">Presets Go Stillmind</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <button class="btn-preset" onclick="preset('dark')"><i class="ti ti-moon"></i> Dark Narrator</button>
+        <button class="btn-preset" onclick="preset('intense')"><i class="ti ti-flame"></i> Intense</button>
+        <button class="btn-preset" onclick="preset('calm')"><i class="ti ti-leaf"></i> Calm</button>
       </div>
     </div>
 
     <hr class="divider">
 
     <div>
-      <div class="sec" style="margin-bottom:9px">Primera vez</div>
+      <div class="sec" style="margin-bottom:10px">Primera vez</div>
       <div class="steps">
         <div class="step"><div class="step-n">1</div><div class="step-t">Pulsa <strong>Generar audio</strong></div></div>
         <div class="step"><div class="step-n">2</div><div class="step-t">Ventana de <strong>Puter.com</strong> → cuenta gratis con Google o GitHub</div></div>
         <div class="step"><div class="step-n">3</div><div class="step-t">Autoriza → no vuelve a pedir</div></div>
-        <div class="step"><div class="step-n">4</div><div class="step-t">Los chunks se generan, se unen y se descargan como <strong>un solo MP3</strong></div></div>
+        <div class="step"><div class="step-n">4</div><div class="step-t">Chunks generados, unidos y descargados como <strong>un solo MP3</strong></div></div>
       </div>
     </div>
 
     <hr class="divider">
 
-    <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;flex-direction:column;gap:7px">
       <p class="tip"><strong>Voz consistente:</strong> Onyx siempre igual en YouTube, TikTok e Instagram.</p>
-      <p class="tip"><strong>Sin límite:</strong> scripts de 10+ min se parten en chunks automáticamente.</p>
-      <p class="tip"><strong>Gratis:</strong> usuario paga con su cuenta Puter. Sin tarjeta.</p>
+      <p class="tip"><strong>Sin límite:</strong> chunks de 2800 chars — scripts de cualquier longitud.</p>
+      <p class="tip"><strong>Gratis:</strong> se paga con cuenta Puter. Sin tarjeta.</p>
     </div>
-
   </div>
 </div>
 
 <script src="https://js.puter.com/v2/"></script>
 <script>
-const CHUNK_SIZE = 3800;
+// Puter limita a 3000 chars — usamos 2800 para margen seguro
+const CHUNK_SIZE = 2800;
 
-const ta       = document.getElementById('ta');
-const charsEl  = document.getElementById('chars');
-const btnGen   = document.getElementById('btnGen');
-const progEl   = document.getElementById('prog');
-const statusEl = document.getElementById('status');
-const audioWrap= document.getElementById('audioWrap');
-const player   = document.getElementById('player');
-const voiceSel = document.getElementById('voiceSel');
-const modelSel = document.getElementById('modelSel');
-const chunksRow= document.getElementById('chunksRow');
+const ta        = document.getElementById('ta');
+const charsEl   = document.getElementById('chars');
+const btnGen    = document.getElementById('btnGen');
+const progEl    = document.getElementById('prog');
+const statusEl  = document.getElementById('status');
+const audioWrap = document.getElementById('audioWrap');
+const player    = document.getElementById('player');
+const voiceSel  = document.getElementById('voiceSel');
+const modelSel  = document.getElementById('modelSel');
+const chunksRow = document.getElementById('chunksRow');
 
 ta.addEventListener('input', updateChars);
 updateChars();
@@ -217,14 +225,14 @@ function updateChars() {
   const txt = ta.value;
   const n   = txt.length;
   const c   = splitIntoChunks(txt);
-  const col = n > 15000 ? '#f56565' : n > 8000 ? '#F59E0B' : '#4a5568';
+  const col = n > 20000 ? '#f56565' : n > 10000 ? '#F59E0B' : '#5a7090';
   charsEl.textContent = n.toLocaleString() + ' caracteres · ' + c.length + ' chunk' + (c.length !== 1 ? 's' : '');
   charsEl.style.color = col;
 }
 
 function updateVoiceCard() {
   const opt  = voiceSel.options[voiceSel.selectedIndex];
-  const parts= voiceSel.value.split('|');
+  const parts = voiceSel.value.split('|');
   const vid  = parts[0];
   const prov = parts[1];
   document.getElementById('voiceName').textContent =
@@ -239,11 +247,13 @@ function preset(name) {
   if (models[name]) modelSel.value = models[name];
 }
 
+// Parte el texto en chunks de CHUNK_SIZE respetando párrafos y frases
 function splitIntoChunks(text) {
   if (!text.trim()) return [];
   const paragraphs = text.split(/\n\n+/);
   const chunks = [];
   let current = '';
+
   for (const para of paragraphs) {
     const candidate = current ? current + '\n\n' + para : para;
     if (candidate.length <= CHUNK_SIZE) {
@@ -253,14 +263,16 @@ function splitIntoChunks(text) {
       if (para.length <= CHUNK_SIZE) {
         current = para;
       } else {
-        const sentences = para.match(/[^.!?]+[.!?]+[\s]*/g) || [para];
+        // Párrafo muy largo: partir por frases
+        const sentences = para.match(/[^.!?…]+[.!?…]+[\s]*/g) || [para];
         let sub = '';
         for (const s of sentences) {
-          if ((sub + s).length <= CHUNK_SIZE) {
-            sub += s;
+          const trimmed = s.length > CHUNK_SIZE ? s.slice(0, CHUNK_SIZE) : s;
+          if ((sub + trimmed).length <= CHUNK_SIZE) {
+            sub += trimmed;
           } else {
             if (sub) chunks.push(sub.trim());
-            sub = s.length <= CHUNK_SIZE ? s : s.slice(0, CHUNK_SIZE);
+            sub = trimmed;
           }
         }
         current = sub;
@@ -297,19 +309,30 @@ function setPill(i, state) {
   if (p) p.className = 'chunk-pill ' + state;
 }
 
-async function fetchBuffer(audioEl) {
-  const src = audioEl.src || audioEl.currentSrc || '';
-  if (!src) throw new Error('Audio sin URL');
+// Extrae ArrayBuffer del elemento audio devuelto por Puter
+async function extractBuffer(audioEl) {
+  // Puter puede devolver blob URL, data URL o src normal
+  let src = '';
+  if (audioEl && audioEl.src) src = audioEl.src;
+  else if (audioEl && audioEl.currentSrc) src = audioEl.currentSrc;
+
+  if (!src) throw new Error('Puter no devolvió URL de audio');
+
+  // Si es blob URL o http, fetch directo
   const res = await fetch(src);
-  if (!res.ok) throw new Error('Error descargando chunk ' + res.status);
+  if (!res.ok) throw new Error('Error al obtener audio: ' + res.status);
   return res.arrayBuffer();
 }
 
+// Une múltiples ArrayBuffer MP3 en uno solo
 function concatBuffers(buffers) {
   const total = buffers.reduce((s, b) => s + b.byteLength, 0);
   const out   = new Uint8Array(total);
   let offset  = 0;
-  for (const b of buffers) { out.set(new Uint8Array(b), offset); offset += b.byteLength; }
+  for (const b of buffers) {
+    out.set(new Uint8Array(b), offset);
+    offset += b.byteLength;
+  }
   return out.buffer;
 }
 
@@ -342,50 +365,84 @@ async function generate() {
       setProgress(10 + Math.round((i / chunks.length) * 78));
       setStatus(
         chunks.length > 1
-          ? 'Generando chunk ' + (i+1) + ' de ' + chunks.length + '...'
+          ? 'Chunk ' + (i + 1) + ' de ' + chunks.length + ' — generando...'
           : 'Generando audio...',
         'warn'
       );
 
+      // Construir opciones según provider
       const opts = { provider };
-      if (provider === 'openai') { opts.voice = voice; opts.model = model; }
-      else if (provider === 'xai') { opts.voice = voice; opts.output_format = 'mp3'; }
+      if (provider === 'openai') {
+        opts.voice = voice;
+        opts.model = model;
+      } else if (provider === 'xai') {
+        opts.voice = voice;
+        opts.output_format = 'mp3';
+      }
 
-      const audioEl = await puter.ai.txt2speech(chunks[i], opts);
-      const buf     = await fetchBuffer(audioEl);
+      let audioEl;
+      try {
+        audioEl = await puter.ai.txt2speech(chunks[i], opts);
+      } catch (puterErr) {
+        const msg = (puterErr.message || String(puterErr));
+        // Si es error de auth, dar instrucción clara
+        if (/sign|auth|login|account/i.test(msg)) {
+          throw new Error('AUTH: Inicia sesión en Puter cuando aparezca la ventana, luego pulsa Generar de nuevo.');
+        }
+        throw new Error('Puter TTS error: ' + msg);
+      }
+
+      let buf;
+      try {
+        buf = await extractBuffer(audioEl);
+      } catch(fetchErr) {
+        // Fallback: intentar con audioEl como blob directo
+        if (audioEl instanceof Blob) {
+          buf = await audioEl.arrayBuffer();
+        } else {
+          throw fetchErr;
+        }
+      }
+
       buffers.push(buf);
       setPill(i, 'done');
 
-      if (i < chunks.length - 1) await new Promise(r => setTimeout(r, 700));
+      // Pausa entre chunks para no saturar la API
+      if (i < chunks.length - 1) {
+        setStatus('Chunk ' + (i + 1) + ' listo — esperando antes del siguiente...', 'warn');
+        await new Promise(r => setTimeout(r, 1200));
+      }
     }
 
-    setProgress(92);
-    setStatus('Uniendo audio...', 'warn');
+    setProgress(93);
+    setStatus(chunks.length > 1 ? 'Uniendo ' + chunks.length + ' chunks...' : 'Procesando audio...', 'warn');
 
     const combined = concatBuffers(buffers);
-    finalBlob      = new Blob([combined], { type: 'audio/mpeg' });
-    player.src     = URL.createObjectURL(finalBlob);
+    finalBlob = new Blob([combined], { type: 'audio/mpeg' });
+    const blobUrl = URL.createObjectURL(finalBlob);
+    player.src = blobUrl;
     audioWrap.style.display = 'flex';
     setProgress(100);
     setStatus(
       chunks.length > 1
-        ? '✓ ' + chunks.length + ' chunks unidos — un solo MP3'
+        ? '✓ ' + chunks.length + ' chunks unidos — MP3 listo'
         : '✓ Audio generado',
       'ok'
     );
     downloadAudio();
 
   } catch(e) {
-    console.error(e);
-    const msg = (e.message || String(e)).toLowerCase();
-    if (msg.includes('sign') || msg.includes('auth') || msg.includes('login')) {
-      setStatus('Inicia sesión en Puter cuando aparezca la ventana, luego pulsa Generar de nuevo.', 'warn');
+    console.error('[TTS Error]', e);
+    const msg = e.message || String(e);
+    if (msg.startsWith('AUTH:')) {
+      setStatus(msg.replace('AUTH: ', ''), 'warn');
     } else {
-      setStatus('Error: ' + (e.message || e), 'err');
+      setStatus('Error: ' + msg, 'err');
     }
     setProgress(0);
+    // Marcar chunk fallido
     Array.from(chunksRow.children).forEach(p => {
-      if (p.classList.contains('active')) p.className = 'chunk-pill err-state';
+      if (p.classList.contains('active')) p.className = 'chunk-pill err-pill';
     });
   } finally {
     btnGen.disabled = false;
@@ -394,9 +451,9 @@ async function generate() {
 
 function downloadAudio() {
   if (!finalBlob) return;
-  const a  = document.createElement('a');
-  a.href   = URL.createObjectURL(finalBlob);
-  a.download = 'gostillmind_' + new Date().toISOString().slice(0,10) + '.mp3';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(finalBlob);
+  a.download = 'gostillmind_' + new Date().toISOString().slice(0, 10) + '.mp3';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
