@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go Stillmind · TTS Studio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#F0F4F8}
+
+/* HEADER */
+.hdr{border-bottom:1px solid #1e2535;padding:14px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#0B0F1A;z-index:10}
+.logo{width:28px;height:28px;border-radius:50%;border:1.5px solid #2DD4BF;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.logo::after{content:'';width:10px;height:1.5px;background:#F0F4F8;display:block}
+.dot{width:3.5px;height:3.5px;border-radius:50%;background:#F59E0B;position:absolute;right:5px;top:9px}
+.hdr-title{font-size:13px;font-weight:600;color:#2DD4BF;letter-spacing:.06em;text-transform:uppercase}
+.free-badge{margin-left:auto;font-size:10px;padding:2px 9px;border-radius:10px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);color:#2DD4BF;font-weight:500}
+
+/* LAYOUT */
+.body{display:grid;grid-template-columns:1fr 280px;min-height:calc(100vh - 57px)}
+.main{padding:20px;display:flex;flex-direction:column;gap:13px;border-right:1px solid #1e2535}
+.side{padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:calc(100vh - 57px);position:sticky;top:57px}
+
+/* FORM ELEMENTS */
+.lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4a5568;margin-bottom:6px;display:block}
+.ta{width:100%;flex:1;min-height:300px;background:#0f1521;border:1px solid #1e2535;border-radius:8px;color:#F0F4F8;font-size:13px;line-height:1.8;padding:14px 16px;resize:vertical;font-family:inherit;outline:none;transition:border-color .15s}
+.ta:focus{border-color:#2DD4BF}
+.ta::placeholder{color:#2a3448}
+.sel{width:100%;background:#0f1521;border:1px solid #1e2535;border-radius:8px;color:#F0F4F8;font-size:13px;padding:9px 11px;outline:none;font-family:inherit;cursor:pointer;transition:border-color .15s}
+.sel:focus{border-color:#2DD4BF}
+.sel option,.sel optgroup{background:#0B0F1A}
+
+/* BUTTONS */
+.btn{width:100%;padding:11px 0;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;transition:opacity .15s,transform .1s;letter-spacing:.01em}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-gen{background:#2DD4BF;color:#0B0F1A}
+.btn-gen:hover:not(:disabled){background:#25b8a7}
+.btn-dl{background:#F59E0B;color:#0B0F1A}
+.btn-dl:hover:not(:disabled){background:#d98c09}
+.btn-sec{background:#0f1521;color:#8899aa;border:1px solid #1e2535;font-size:12px;padding:8px 0;font-weight:500}
+.btn-sec:hover{border-color:#2d3748;color:#F0F4F8}
+
+/* PROGRESS */
+.prog-wrap{background:#1e2535;border-radius:4px;height:4px;overflow:hidden}
+.prog{height:100%;background:#2DD4BF;border-radius:4px;width:0%;transition:width .4s ease}
+.status{font-size:12px;color:#4a5568;min-height:16px;text-align:center;line-height:1.4}
+.status.ok{color:#2DD4BF}.status.err{color:#f56565}.status.warn{color:#F59E0B}
+
+/* CHUNKS */
+.chunks-row{display:none;gap:5px;flex-wrap:wrap}
+.chunk-pill{font-size:10px;padding:3px 8px;border-radius:10px;background:#1e2535;border:1px solid #2d3748;color:#4a5568;transition:all .3s;font-weight:500}
+.chunk-pill.done{background:rgba(45,212,191,.15);border-color:#2DD4BF;color:#2DD4BF}
+.chunk-pill.active{background:rgba(245,158,11,.12);border-color:#F59E0B;color:#F59E0B}
+.chunk-pill.err-state{background:rgba(245,101,101,.12);border-color:#f56565;color:#f56565}
+
+/* AUDIO */
+.audio-wrap{display:none;flex-direction:column;gap:8px;background:#0f1521;border:1px solid #1e2535;border-radius:10px;padding:14px}
+.audio-wrap audio{width:100%;border-radius:6px}
+.audio-label{font-size:11px;color:#4a5568}
+
+/* VOICE CARD */
+.voice-card{background:#0f1521;border:1px solid #1e2535;border-radius:8px;padding:11px}
+.voice-name{font-size:13px;font-weight:600;color:#2DD4BF}
+.voice-desc{font-size:11px;color:#4a5568;margin-top:3px}
+
+/* SIDE ELEMENTS */
+.divider{border:none;border-top:1px solid #1e2535}
+.tip{font-size:11px;color:#2d3748;line-height:1.55;border-left:2px solid #1e2535;padding-left:8px}
+.tip strong{color:#4a5568;font-weight:500}
+.sec{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2d3748}
+.chars{font-size:11px;color:#4a5568;text-align:right;margin-top:4px}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:9px;align-items:flex-start}
+.step-n{min-width:19px;height:19px;border-radius:50%;background:#1e2535;border:1px solid #2d3748;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;color:#4a5568;flex-shrink:0;margin-top:1px}
+.step-t{font-size:11px;color:#2d3748;line-height:1.5}
+.step-t strong{color:#4a5568;font-weight:500}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .body{grid-template-columns:1fr;min-height:auto}
+  .main{border-right:none;border-bottom:1px solid #1e2535}
+  .side{max-height:none;position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo"><div class="dot"></div></div>
+  <span class="hdr-title">Go Stillmind · TTS Studio</span>
+  <span class="free-badge">sin límite de caracteres</span>
+</header>
+
+<div class="body">
+
+  <!-- MAIN -->
+  <div class="main">
+    <div>
+      <span class="lbl">Script</span>
+      <textarea class="ta" id="ta" placeholder="Pega tu script aquí — sin límite de longitud..."></textarea>
+      <div class="chars" id="chars">0 caracteres · 0 chunks</div>
+    </div>
+
+    <div class="chunks-row" id="chunksRow"></div>
+
+    <div class="prog-wrap"><div class="prog" id="prog"></div></div>
+    <div class="status" id="status">Listo — pega el script y pulsa Generar</div>
+
+    <button class="btn btn-gen" id="btnGen" onclick="generate()">
+      <i class="ti ti-wand"></i> Generar audio completo
+    </button>
+
+    <div class="audio-wrap" id="audioWrap">
+      <span class="audio-label">Vista previa — audio completo unido</span>
+      <audio id="player" controls></audio>
+      <button class="btn btn-dl" onclick="downloadAudio()">
+        <i class="ti ti-download"></i> Descargar MP3
+      </button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="side">
+
+    <div>
+      <span class="lbl">Voz del canal</span>
+      <div class="voice-card">
+        <div class="voice-name" id="voiceName">Onyx — OpenAI</div>
+        <div class="voice-desc" id="voiceDesc">Grave · Autoritaria · Narración oscura</div>
+      </div>
+    </div>
+
+    <div>
+      <span class="lbl">Cambiar voz</span>
+      <select class="sel" id="voiceSel" onchange="updateVoiceCard()">
+        <optgroup label="OpenAI">
+          <option value="onyx|openai" data-desc="Grave · Autoritaria · Narración oscura" selected>Onyx ★ Go Stillmind</option>
+          <option value="echo|openai" data-desc="Profunda · Calmada · Reflexiva">Echo</option>
+          <option value="fable|openai" data-desc="Expresiva · Dramática · Storytelling">Fable</option>
+          <option value="nova|openai" data-desc="Cálida · Natural · Cercana">Nova</option>
+          <option value="alloy|openai" data-desc="Neutra · Clara · Versátil">Alloy</option>
+          <option value="ash|openai" data-desc="Segura · Directa · Americana">Ash</option>
+        </optgroup>
+        <optgroup label="xAI">
+          <option value="leo|xai" data-desc="Autoritaria · Poderosa">Leo</option>
+          <option value="sal|xai" data-desc="Suave · Sofisticada · Oscura">Sal</option>
+          <option value="rex|xai" data-desc="Confiante · Fuerte · Directa">Rex</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div>
+      <span class="lbl">Modelo</span>
+      <select class="sel" id="modelSel">
+        <option value="tts-1-hd">tts-1-hd (máxima calidad)</option>
+        <option value="tts-1">tts-1 (más rápido)</option>
+      </select>
+    </div>
+
+    <hr class="divider">
+
+    <div>
+      <div class="sec" style="margin-bottom:9px">Presets Go Stillmind</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn btn-sec" onclick="preset('dark')"><i class="ti ti-moon"></i> Dark Narrator</button>
+        <button class="btn btn-sec" onclick="preset('intense')"><i class="ti ti-flame"></i> Intense</button>
+        <button class="btn btn-sec" onclick="preset('calm')"><i class="ti ti-leaf"></i> Calm</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div>
+      <div class="sec" style="margin-bottom:9px">Primera vez</div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div class="step-t">Pulsa <strong>Generar audio</strong></div></div>
+        <div class="step"><div class="step-n">2</div><div class="step-t">Ventana de <strong>Puter.com</strong> → cuenta gratis con Google o GitHub</div></div>
+        <div class="step"><div class="step-n">3</div><div class="step-t">Autoriza → no vuelve a pedir</div></div>
+        <div class="step"><div class="step-n">4</div><div class="step-t">Los chunks se generan, se unen y se descargan como <strong>un solo MP3</strong></div></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <p class="tip"><strong>Voz consistente:</strong> Onyx siempre igual en YouTube, TikTok e Instagram.</p>
+      <p class="tip"><strong>Sin límite:</strong> scripts de 10+ min se parten en chunks automáticamente.</p>
+      <p class="tip"><strong>Gratis:</strong> usuario paga con su cuenta Puter. Sin tarjeta.</p>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://js.puter.com/v2/"></script>
+<script>
+const CHUNK_SIZE = 3800;
+
+const ta       = document.getElementById('ta');
+const charsEl  = document.getElementById('chars');
+const btnGen   = document.getElementById('btnGen');
+const progEl   = document.getElementById('prog');
+const statusEl = document.getElementById('status');
+const audioWrap= document.getElementById('audioWrap');
+const player   = document.getElementById('player');
+const voiceSel = document.getElementById('voiceSel');
+const modelSel = document.getElementById('modelSel');
+const chunksRow= document.getElementById('chunksRow');
+
+ta.addEventListener('input', updateChars);
+updateChars();
+
+function updateChars() {
+  const txt = ta.value;
+  const n   = txt.length;
+  const c   = splitIntoChunks(txt);
+  const col = n > 15000 ? '#f56565' : n > 8000 ? '#F59E0B' : '#4a5568';
+  charsEl.textContent = n.toLocaleString() + ' caracteres · ' + c.length + ' chunk' + (c.length !== 1 ? 's' : '');
+  charsEl.style.color = col;
+}
+
+function updateVoiceCard() {
+  const opt  = voiceSel.options[voiceSel.selectedIndex];
+  const parts= voiceSel.value.split('|');
+  const vid  = parts[0];
+  const prov = parts[1];
+  document.getElementById('voiceName').textContent =
+    vid.charAt(0).toUpperCase() + vid.slice(1) + ' — ' + (prov === 'xai' ? 'xAI' : 'OpenAI');
+  document.getElementById('voiceDesc').textContent = opt.getAttribute('data-desc') || '';
+}
+
+function preset(name) {
+  const voices = { dark:'onyx|openai', intense:'echo|openai', calm:'nova|openai' };
+  const models = { dark:'tts-1-hd', intense:'tts-1-hd', calm:'tts-1' };
+  if (voices[name]) { voiceSel.value = voices[name]; updateVoiceCard(); }
+  if (models[name]) modelSel.value = models[name];
+}
+
+function splitIntoChunks(text) {
+  if (!text.trim()) return [];
+  const paragraphs = text.split(/\n\n+/);
+  const chunks = [];
+  let current = '';
+  for (const para of paragraphs) {
+    const candidate = current ? current + '\n\n' + para : para;
+    if (candidate.length <= CHUNK_SIZE) {
+      current = candidate;
+    } else {
+      if (current) chunks.push(current.trim());
+      if (para.length <= CHUNK_SIZE) {
+        current = para;
+      } else {
+        const sentences = para.match(/[^.!?]+[.!?]+[\s]*/g) || [para];
+        let sub = '';
+        for (const s of sentences) {
+          if ((sub + s).length <= CHUNK_SIZE) {
+            sub += s;
+          } else {
+            if (sub) chunks.push(sub.trim());
+            sub = s.length <= CHUNK_SIZE ? s : s.slice(0, CHUNK_SIZE);
+          }
+        }
+        current = sub;
+      }
+    }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
+}
+
+function setStatus(msg, cls) {
+  statusEl.textContent = msg;
+  statusEl.className   = 'status' + (cls ? ' ' + cls : '');
+}
+
+function setProgress(pct) {
+  progEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+}
+
+function renderPills(n) {
+  chunksRow.innerHTML = '';
+  chunksRow.style.display = n > 1 ? 'flex' : 'none';
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('span');
+    p.className = 'chunk-pill';
+    p.id = 'pill-' + i;
+    p.textContent = 'chunk ' + (i + 1);
+    chunksRow.appendChild(p);
+  }
+}
+
+function setPill(i, state) {
+  const p = document.getElementById('pill-' + i);
+  if (p) p.className = 'chunk-pill ' + state;
+}
+
+async function fetchBuffer(audioEl) {
+  const src = audioEl.src || audioEl.currentSrc || '';
+  if (!src) throw new Error('Audio sin URL');
+  const res = await fetch(src);
+  if (!res.ok) throw new Error('Error descargando chunk ' + res.status);
+  return res.arrayBuffer();
+}
+
+function concatBuffers(buffers) {
+  const total = buffers.reduce((s, b) => s + b.byteLength, 0);
+  const out   = new Uint8Array(total);
+  let offset  = 0;
+  for (const b of buffers) { out.set(new Uint8Array(b), offset); offset += b.byteLength; }
+  return out.buffer;
+}
+
+let finalBlob = null;
+
+async function generate() {
+  const text = ta.value.trim();
+  if (!text) { setStatus('Pega tu script primero.', 'err'); return; }
+
+  const chunks = splitIntoChunks(text);
+  if (!chunks.length) return;
+
+  const parts    = voiceSel.value.split('|');
+  const voice    = parts[0];
+  const provider = parts[1] || 'openai';
+  const model    = modelSel.value;
+
+  btnGen.disabled = true;
+  audioWrap.style.display = 'none';
+  finalBlob = null;
+  setProgress(5);
+  renderPills(chunks.length);
+  setStatus('Conectando con Puter...', 'warn');
+
+  const buffers = [];
+
+  try {
+    for (let i = 0; i < chunks.length; i++) {
+      setPill(i, 'active');
+      setProgress(10 + Math.round((i / chunks.length) * 78));
+      setStatus(
+        chunks.length > 1
+          ? 'Generando chunk ' + (i+1) + ' de ' + chunks.length + '...'
+          : 'Generando audio...',
+        'warn'
+      );
+
+      const opts = { provider };
+      if (provider === 'openai') { opts.voice = voice; opts.model = model; }
+      else if (provider === 'xai') { opts.voice = voice; opts.output_format = 'mp3'; }
+
+      const audioEl = await puter.ai.txt2speech(chunks[i], opts);
+      const buf     = await fetchBuffer(audioEl);
+      buffers.push(buf);
+      setPill(i, 'done');
+
+      if (i < chunks.length - 1) await new Promise(r => setTimeout(r, 700));
+    }
+
+    setProgress(92);
+    setStatus('Uniendo audio...', 'warn');
+
+    const combined = concatBuffers(buffers);
+    finalBlob      = new Blob([combined], { type: 'audio/mpeg' });
+    player.src     = URL.createObjectURL(finalBlob);
+    audioWrap.style.display = 'flex';
+    setProgress(100);
+    setStatus(
+      chunks.length > 1
+        ? '✓ ' + chunks.length + ' chunks unidos — un solo MP3'
+        : '✓ Audio generado',
+      'ok'
+    );
+    downloadAudio();
+
+  } catch(e) {
+    console.error(e);
+    const msg = (e.message || String(e)).toLowerCase();
+    if (msg.includes('sign') || msg.includes('auth') || msg.includes('login')) {
+      setStatus('Inicia sesión en Puter cuando aparezca la ventana, luego pulsa Generar de nuevo.', 'warn');
+    } else {
+      setStatus('Error: ' + (e.message || e), 'err');
+    }
+    setProgress(0);
+    Array.from(chunksRow.children).forEach(p => {
+      if (p.classList.contains('active')) p.className = 'chunk-pill err-state';
+    });
+  } finally {
+    btnGen.disabled = false;
+  }
+}
+
+function downloadAudio() {
+  if (!finalBlob) return;
+  const a  = document.createElement('a');
+  a.href   = URL.createObjectURL(finalBlob);
+  a.download = 'gostillmind_' + new Date().toISOString().slice(0,10) + '.mp3';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
