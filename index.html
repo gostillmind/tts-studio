@@ -24,41 +24,23 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
 .ta{width:100%;min-height:340px;background:#0f1521;border:1px solid #253248;border-radius:8px;color:#e8edf4;font-size:13px;line-height:1.8;padding:14px 16px;resize:vertical;font-family:inherit;outline:none;transition:border-color .15s}
 .ta:focus{border-color:#2DD4BF}
 .ta::placeholder{color:#2a3448}
+.inp{width:100%;background:#0f1521;border:1px solid #253248;border-radius:8px;color:#e8edf4;font-size:13px;padding:9px 11px;outline:none;font-family:inherit;transition:border-color .15s}
+.inp:focus{border-color:#2DD4BF}
+.inp::placeholder{color:#2a3448}
 .sel{width:100%;background:#0f1521;border:1px solid #253248;border-radius:8px;color:#e8edf4;font-size:13px;padding:9px 11px;outline:none;font-family:inherit;cursor:pointer;transition:border-color .15s}
 .sel:focus{border-color:#2DD4BF}
 .sel option,.sel optgroup{background:#0d1220}
 
-/* BUTTONS — fixed: no width:100% on inline, use explicit sizing */
-.btn-gen{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;padding:12px 20px;border-radius:8px;
-  background:#2DD4BF;color:#0B0F1A;
-  font-size:14px;font-weight:700;cursor:pointer;border:none;
-  font-family:inherit;transition:background .15s,transform .1s;
-  letter-spacing:.01em;
-}
+.btn-gen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 20px;border-radius:8px;background:#2DD4BF;color:#0B0F1A;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:background .15s,transform .1s}
 .btn-gen:hover:not(:disabled){background:#28bfad}
 .btn-gen:active:not(:disabled){transform:scale(.98)}
 .btn-gen:disabled{opacity:.4;cursor:not-allowed}
 
-.btn-dl{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;padding:11px 20px;border-radius:8px;
-  background:#F59E0B;color:#0B0F1A;
-  font-size:13px;font-weight:700;cursor:pointer;border:none;
-  font-family:inherit;transition:background .15s,transform .1s;
-}
+.btn-dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 20px;border-radius:8px;background:#F59E0B;color:#0B0F1A;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:background .15s,transform .1s}
 .btn-dl:hover{background:#e08e00}
 .btn-dl:active{transform:scale(.98)}
 
-.btn-preset{
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  width:100%;padding:9px 14px;border-radius:7px;
-  background:#151e30;color:#c8d6e8;
-  font-size:12px;font-weight:500;cursor:pointer;
-  border:1px solid #253248;font-family:inherit;
-  transition:border-color .15s,color .15s,background .15s;
-}
+.btn-preset{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:9px 14px;border-radius:7px;background:#151e30;color:#c8d6e8;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #253248;font-family:inherit;transition:border-color .15s,color .15s,background .15s}
 .btn-preset:hover{border-color:#2DD4BF;color:#2DD4BF;background:#0f1e2e}
 
 .prog-wrap{background:#1a2438;border-radius:4px;height:5px;overflow:hidden}
@@ -86,6 +68,15 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
 .sec{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4a6080}
 .chars{font-size:11px;color:#5a7090;text-align:right;margin-top:4px}
 
+.key-row{display:flex;flex-direction:column;gap:5px}
+.key-hint{font-size:11px;color:#4a6080;line-height:1.5}
+.key-hint a{color:#2DD4BF;text-decoration:none}
+.key-hint a:hover{text-decoration:underline}
+
+.usage-bar-wrap{background:#1a2438;border-radius:4px;height:4px;overflow:hidden;margin-top:6px}
+.usage-bar{height:100%;background:#2DD4BF;border-radius:4px;transition:width .5s}
+.usage-text{font-size:10px;color:#4a6080;margin-top:4px;text-align:right}
+
 .steps{display:flex;flex-direction:column;gap:8px}
 .step{display:flex;gap:10px;align-items:flex-start}
 .step-n{min-width:20px;height:20px;border-radius:50%;background:#1a2438;border:1px solid #2DD4BF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#2DD4BF;flex-shrink:0;margin-top:1px}
@@ -104,28 +95,28 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
 <header class="hdr">
   <div class="logo"><div class="dot"></div></div>
   <span class="hdr-title">Go Stillmind · TTS Studio</span>
-  <span class="free-badge">sin límite de caracteres</span>
+  <span class="free-badge">ElevenLabs · free tier</span>
 </header>
 
 <div class="body">
   <div class="main">
     <div>
       <span class="lbl">Script</span>
-      <textarea class="ta" id="ta" placeholder="Pega tu script aquí — sin límite de longitud..."></textarea>
-      <div class="chars" id="chars">0 caracteres · 0 chunks</div>
+      <textarea class="ta" id="ta" placeholder="Pega tu script aquí..."></textarea>
+      <div class="chars" id="chars">0 / 10,000 caracteres del mes</div>
     </div>
 
     <div class="chunks-row" id="chunksRow"></div>
 
     <div class="prog-wrap"><div class="prog" id="prog"></div></div>
-    <div class="status" id="status">Listo — pega el script y pulsa Generar</div>
+    <div class="status" id="status">Pega tu API key, el script y pulsa Generar</div>
 
     <button class="btn-gen" id="btnGen" onclick="generate()">
       <i class="ti ti-wand"></i> Generar audio completo
     </button>
 
     <div class="audio-wrap" id="audioWrap">
-      <span class="audio-label">Vista previa — audio completo unido</span>
+      <span class="audio-label">Vista previa — audio completo</span>
       <audio id="player" controls></audio>
       <button class="btn-dl" onclick="downloadAudio()">
         <i class="ti ti-download"></i> Descargar MP3
@@ -134,10 +125,26 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
   </div>
 
   <div class="side">
+
+    <!-- API KEY -->
+    <div class="key-row">
+      <span class="lbl">ElevenLabs API Key</span>
+      <input class="inp" type="password" id="apiKey" placeholder="sk_..." autocomplete="off" oninput="saveKey()">
+      <div class="key-hint">
+        Free: 10,000 chars/mes · 
+        <a href="https://elevenlabs.io" target="_blank">Crear cuenta gratis →</a>
+      </div>
+      <div class="usage-bar-wrap"><div class="usage-bar" id="usageBar" style="width:0%"></div></div>
+      <div class="usage-text" id="usageText">— / 10,000 chars usados este mes</div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- VOICE -->
     <div>
       <span class="lbl">Voz del canal</span>
       <div class="voice-card">
-        <div class="voice-name" id="voiceName">Onyx — OpenAI</div>
+        <div class="voice-name" id="voiceName">Adam — Deep</div>
         <div class="voice-desc" id="voiceDesc">Grave · Autoritaria · Narración oscura</div>
       </div>
     </div>
@@ -145,18 +152,16 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
     <div>
       <span class="lbl">Cambiar voz</span>
       <select class="sel" id="voiceSel" onchange="updateVoiceCard()">
-        <optgroup label="OpenAI">
-          <option value="onyx|openai" data-desc="Grave · Autoritaria · Narración oscura" selected>Onyx ★ Go Stillmind</option>
-          <option value="echo|openai" data-desc="Profunda · Calmada · Reflexiva">Echo</option>
-          <option value="fable|openai" data-desc="Expresiva · Dramática · Storytelling">Fable</option>
-          <option value="nova|openai" data-desc="Cálida · Natural · Cercana">Nova</option>
-          <option value="alloy|openai" data-desc="Neutra · Clara · Versátil">Alloy</option>
-          <option value="ash|openai" data-desc="Segura · Directa · Americana">Ash</option>
+        <optgroup label="— Go Stillmind recomendadas —">
+          <option value="pNInz6obpgDQGcFmaJgB" data-desc="Grave · Autoritaria · Narración oscura" selected>Adam ★ (deep, American)</option>
+          <option value="onwK4e9ZLuTAKqWW03F9" data-desc="Profunda · Británica · Oscura">Daniel (deep, British)</option>
+          <option value="N2lVS1w4EtoT3dr4eOWO" data-desc="Intensa · Dramática · Storytelling">Callum (intense)</option>
+          <option value="TX3LPaxmHKxFdv7VOQHJ" data-desc="Calmada · Natural · Americana">Liam (calm, American)</option>
+          <option value="IKne3meq5aSn9XLyUdCD" data-desc="Natural · Cercana · Australiana">Charlie (Australian)</option>
         </optgroup>
-        <optgroup label="xAI">
-          <option value="leo|xai" data-desc="Autoritaria · Poderosa">Leo</option>
-          <option value="sal|xai" data-desc="Suave · Sofisticada · Oscura">Sal</option>
-          <option value="rex|xai" data-desc="Confiante · Fuerte · Directa">Rex</option>
+        <optgroup label="— Otras —">
+          <option value="ErXwobaYiN019PkySvjV" data-desc="Cálida · Americana · Versátil">Antoni (warm)</option>
+          <option value="VR6AewLTigWG4xSOukaG" data-desc="Fuerte · Americana · Directa">Arnold (strong)</option>
         </optgroup>
       </select>
     </div>
@@ -164,8 +169,8 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
     <div>
       <span class="lbl">Modelo</span>
       <select class="sel" id="modelSel">
-        <option value="tts-1-hd">tts-1-hd (máxima calidad)</option>
-        <option value="tts-1">tts-1 (más rápido)</option>
+        <option value="eleven_turbo_v2_5">Turbo v2.5 — más rápido (recomendado free)</option>
+        <option value="eleven_multilingual_v2">Multilingual v2 — máxima calidad</option>
       </select>
     </div>
 
@@ -183,29 +188,28 @@ body{background:#0B0F1A;min-height:100vh;font-family:-apple-system,BlinkMacSyste
     <hr class="divider">
 
     <div>
-      <div class="sec" style="margin-bottom:10px">Primera vez</div>
+      <div class="sec" style="margin-bottom:10px">Setup (una sola vez)</div>
       <div class="steps">
-        <div class="step"><div class="step-n">1</div><div class="step-t">Pulsa <strong>Generar audio</strong></div></div>
-        <div class="step"><div class="step-n">2</div><div class="step-t">Ventana de <strong>Puter.com</strong> → cuenta gratis con Google o GitHub</div></div>
-        <div class="step"><div class="step-n">3</div><div class="step-t">Autoriza → no vuelve a pedir</div></div>
-        <div class="step"><div class="step-n">4</div><div class="step-t">Chunks generados, unidos y descargados como <strong>un solo MP3</strong></div></div>
+        <div class="step"><div class="step-n">1</div><div class="step-t">Crea cuenta gratis en <strong>elevenlabs.io</strong></div></div>
+        <div class="step"><div class="step-n">2</div><div class="step-t">Ve a <strong>My Account → API Key</strong> y cópiala</div></div>
+        <div class="step"><div class="step-n">3</div><div class="step-t">Pégala arriba — se guarda en tu navegador</div></div>
+        <div class="step"><div class="step-n">4</div><div class="step-t">Pega el script y pulsa <strong>Generar</strong> — MP3 descarga automático</div></div>
       </div>
     </div>
 
     <hr class="divider">
 
     <div style="display:flex;flex-direction:column;gap:7px">
-      <p class="tip"><strong>Voz consistente:</strong> Onyx siempre igual en YouTube, TikTok e Instagram.</p>
-      <p class="tip"><strong>Sin límite:</strong> chunks de 2800 chars — scripts de cualquier longitud.</p>
-      <p class="tip"><strong>Gratis:</strong> se paga con cuenta Puter. Sin tarjeta.</p>
+      <p class="tip"><strong>Voz consistente:</strong> misma voz siempre — YouTube, TikTok, Instagram.</p>
+      <p class="tip"><strong>Free tier:</strong> 10K chars/mes. Script V2 ≈ 5,800 chars → caben 1-2 vídeos/mes.</p>
+      <p class="tip"><strong>La key</strong> se guarda solo en tu navegador. Nunca sale a ningún servidor externo excepto ElevenLabs.</p>
     </div>
+
   </div>
 </div>
 
-<script src="https://js.puter.com/v2/"></script>
 <script>
-// Puter limita a 3000 chars — usamos 2800 para margen seguro
-const CHUNK_SIZE = 2800;
+const CHUNK_SIZE = 4500; // ElevenLabs soporta hasta ~5000 chars por request
 
 const ta        = document.getElementById('ta');
 const charsEl   = document.getElementById('chars');
@@ -214,46 +218,82 @@ const progEl    = document.getElementById('prog');
 const statusEl  = document.getElementById('status');
 const audioWrap = document.getElementById('audioWrap');
 const player    = document.getElementById('player');
+const apiKeyEl  = document.getElementById('apiKey');
 const voiceSel  = document.getElementById('voiceSel');
 const modelSel  = document.getElementById('modelSel');
 const chunksRow = document.getElementById('chunksRow');
+const usageBar  = document.getElementById('usageBar');
+const usageText = document.getElementById('usageText');
+
+// Restaurar API key guardada
+const savedKey = localStorage.getItem('el_key_v2');
+if (savedKey) apiKeyEl.value = savedKey;
 
 ta.addEventListener('input', updateChars);
 updateChars();
 
+// Cargar uso si hay key
+if (savedKey) loadUsage(savedKey);
+
+function saveKey() {
+  const k = apiKeyEl.value.trim();
+  if (k.length > 10) {
+    localStorage.setItem('el_key_v2', k);
+    loadUsage(k);
+  }
+}
+
+async function loadUsage(key) {
+  try {
+    const res = await fetch('https://api.elevenlabs.io/v1/user/subscription', {
+      headers: { 'xi-api-key': key }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const used  = data.character_count || 0;
+    const limit = data.character_limit || 10000;
+    const pct   = Math.min(100, Math.round((used / limit) * 100));
+    usageBar.style.width = pct + '%';
+    usageBar.style.background = pct > 80 ? '#f56565' : pct > 60 ? '#F59E0B' : '#2DD4BF';
+    usageText.textContent = used.toLocaleString() + ' / ' + limit.toLocaleString() + ' chars usados este mes';
+  } catch(e) {}
+}
+
 function updateChars() {
-  const txt = ta.value;
-  const n   = txt.length;
-  const c   = splitIntoChunks(txt);
-  const col = n > 20000 ? '#f56565' : n > 10000 ? '#F59E0B' : '#5a7090';
+  const n = ta.value.length;
+  const c = splitIntoChunks(ta.value);
+  const col = n > 9000 ? '#f56565' : n > 7000 ? '#F59E0B' : '#5a7090';
   charsEl.textContent = n.toLocaleString() + ' caracteres · ' + c.length + ' chunk' + (c.length !== 1 ? 's' : '');
   charsEl.style.color = col;
 }
 
 function updateVoiceCard() {
-  const opt  = voiceSel.options[voiceSel.selectedIndex];
-  const parts = voiceSel.value.split('|');
-  const vid  = parts[0];
-  const prov = parts[1];
-  document.getElementById('voiceName').textContent =
-    vid.charAt(0).toUpperCase() + vid.slice(1) + ' — ' + (prov === 'xai' ? 'xAI' : 'OpenAI');
+  const opt = voiceSel.options[voiceSel.selectedIndex];
+  const name = opt.text.replace(' ★ Go Stillmind', '').replace(' ★', '');
+  document.getElementById('voiceName').textContent = name;
   document.getElementById('voiceDesc').textContent = opt.getAttribute('data-desc') || '';
 }
 
 function preset(name) {
-  const voices = { dark:'onyx|openai', intense:'echo|openai', calm:'nova|openai' };
-  const models = { dark:'tts-1-hd', intense:'tts-1-hd', calm:'tts-1' };
+  const voices = {
+    dark:    'pNInz6obpgDQGcFmaJgB',
+    intense: 'N2lVS1w4EtoT3dr4eOWO',
+    calm:    'TX3LPaxmHKxFdv7VOQHJ'
+  };
+  const models = {
+    dark:    'eleven_turbo_v2_5',
+    intense: 'eleven_multilingual_v2',
+    calm:    'eleven_turbo_v2_5'
+  };
   if (voices[name]) { voiceSel.value = voices[name]; updateVoiceCard(); }
   if (models[name]) modelSel.value = models[name];
 }
 
-// Parte el texto en chunks de CHUNK_SIZE respetando párrafos y frases
 function splitIntoChunks(text) {
   if (!text.trim()) return [];
   const paragraphs = text.split(/\n\n+/);
   const chunks = [];
   let current = '';
-
   for (const para of paragraphs) {
     const candidate = current ? current + '\n\n' + para : para;
     if (candidate.length <= CHUNK_SIZE) {
@@ -263,17 +303,12 @@ function splitIntoChunks(text) {
       if (para.length <= CHUNK_SIZE) {
         current = para;
       } else {
-        // Párrafo muy largo: partir por frases
         const sentences = para.match(/[^.!?…]+[.!?…]+[\s]*/g) || [para];
         let sub = '';
         for (const s of sentences) {
-          const trimmed = s.length > CHUNK_SIZE ? s.slice(0, CHUNK_SIZE) : s;
-          if ((sub + trimmed).length <= CHUNK_SIZE) {
-            sub += trimmed;
-          } else {
-            if (sub) chunks.push(sub.trim());
-            sub = trimmed;
-          }
+          const t = s.length > CHUNK_SIZE ? s.slice(0, CHUNK_SIZE) : s;
+          if ((sub + t).length <= CHUNK_SIZE) { sub += t; }
+          else { if (sub) chunks.push(sub.trim()); sub = t; }
         }
         current = sub;
       }
@@ -287,11 +322,9 @@ function setStatus(msg, cls) {
   statusEl.textContent = msg;
   statusEl.className   = 'status' + (cls ? ' ' + cls : '');
 }
-
 function setProgress(pct) {
   progEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
 }
-
 function renderPills(n) {
   chunksRow.innerHTML = '';
   chunksRow.style.display = n > 1 ? 'flex' : 'none';
@@ -303,59 +336,37 @@ function renderPills(n) {
     chunksRow.appendChild(p);
   }
 }
-
 function setPill(i, state) {
   const p = document.getElementById('pill-' + i);
   if (p) p.className = 'chunk-pill ' + state;
 }
-
-// Extrae ArrayBuffer del elemento audio devuelto por Puter
-async function extractBuffer(audioEl) {
-  // Puter puede devolver blob URL, data URL o src normal
-  let src = '';
-  if (audioEl && audioEl.src) src = audioEl.src;
-  else if (audioEl && audioEl.currentSrc) src = audioEl.currentSrc;
-
-  if (!src) throw new Error('Puter no devolvió URL de audio');
-
-  // Si es blob URL o http, fetch directo
-  const res = await fetch(src);
-  if (!res.ok) throw new Error('Error al obtener audio: ' + res.status);
-  return res.arrayBuffer();
-}
-
-// Une múltiples ArrayBuffer MP3 en uno solo
 function concatBuffers(buffers) {
   const total = buffers.reduce((s, b) => s + b.byteLength, 0);
   const out   = new Uint8Array(total);
   let offset  = 0;
-  for (const b of buffers) {
-    out.set(new Uint8Array(b), offset);
-    offset += b.byteLength;
-  }
+  for (const b of buffers) { out.set(new Uint8Array(b), offset); offset += b.byteLength; }
   return out.buffer;
 }
 
 let finalBlob = null;
 
 async function generate() {
+  const key  = apiKeyEl.value.trim();
   const text = ta.value.trim();
+
+  if (!key)  { setStatus('Pega tu API key de ElevenLabs primero.', 'err'); return; }
   if (!text) { setStatus('Pega tu script primero.', 'err'); return; }
 
-  const chunks = splitIntoChunks(text);
-  if (!chunks.length) return;
-
-  const parts    = voiceSel.value.split('|');
-  const voice    = parts[0];
-  const provider = parts[1] || 'openai';
-  const model    = modelSel.value;
+  const chunks  = splitIntoChunks(text);
+  const voiceId = voiceSel.value;
+  const model   = modelSel.value;
 
   btnGen.disabled = true;
   audioWrap.style.display = 'none';
   finalBlob = null;
   setProgress(5);
   renderPills(chunks.length);
-  setStatus('Conectando con Puter...', 'warn');
+  setStatus('Conectando con ElevenLabs...', 'warn');
 
   const buffers = [];
 
@@ -365,82 +376,72 @@ async function generate() {
       setProgress(10 + Math.round((i / chunks.length) * 78));
       setStatus(
         chunks.length > 1
-          ? 'Chunk ' + (i + 1) + ' de ' + chunks.length + ' — generando...'
+          ? 'Chunk ' + (i+1) + ' de ' + chunks.length + ' — generando...'
           : 'Generando audio...',
         'warn'
       );
 
-      // Construir opciones según provider
-      const opts = { provider };
-      if (provider === 'openai') {
-        opts.voice = voice;
-        opts.model = model;
-      } else if (provider === 'xai') {
-        opts.voice = voice;
-        opts.output_format = 'mp3';
-      }
-
-      let audioEl;
-      try {
-        audioEl = await puter.ai.txt2speech(chunks[i], opts);
-      } catch (puterErr) {
-        const msg = (puterErr.message || String(puterErr));
-        // Si es error de auth, dar instrucción clara
-        if (/sign|auth|login|account/i.test(msg)) {
-          throw new Error('AUTH: Inicia sesión en Puter cuando aparezca la ventana, luego pulsa Generar de nuevo.');
+      const res = await fetch(
+        'https://api.elevenlabs.io/v1/text-to-speech/' + voiceId,
+        {
+          method: 'POST',
+          headers: {
+            'xi-api-key': key,
+            'Content-Type': 'application/json',
+            'Accept': 'audio/mpeg'
+          },
+          body: JSON.stringify({
+            text: chunks[i],
+            model_id: model,
+            voice_settings: {
+              stability: 0.45,
+              similarity_boost: 0.80,
+              style: 0.15,
+              use_speaker_boost: true
+            }
+          })
         }
-        throw new Error('Puter TTS error: ' + msg);
+      );
+
+      if (!res.ok) {
+        let errMsg = 'Error ' + res.status;
+        try {
+          const errData = await res.json();
+          errMsg = errData?.detail?.message || errData?.detail || errMsg;
+        } catch(_) {}
+        throw new Error(errMsg);
       }
 
-      let buf;
-      try {
-        buf = await extractBuffer(audioEl);
-      } catch(fetchErr) {
-        // Fallback: intentar con audioEl como blob directo
-        if (audioEl instanceof Blob) {
-          buf = await audioEl.arrayBuffer();
-        } else {
-          throw fetchErr;
-        }
-      }
-
+      const buf = await res.arrayBuffer();
       buffers.push(buf);
       setPill(i, 'done');
 
-      // Pausa entre chunks para no saturar la API
       if (i < chunks.length - 1) {
-        setStatus('Chunk ' + (i + 1) + ' listo — esperando antes del siguiente...', 'warn');
-        await new Promise(r => setTimeout(r, 1200));
+        setStatus('Chunk ' + (i+1) + ' listo — siguiente en un momento...', 'warn');
+        await new Promise(r => setTimeout(r, 800));
       }
     }
 
     setProgress(93);
-    setStatus(chunks.length > 1 ? 'Uniendo ' + chunks.length + ' chunks...' : 'Procesando audio...', 'warn');
+    setStatus(chunks.length > 1 ? 'Uniendo chunks...' : 'Procesando...', 'warn');
 
     const combined = concatBuffers(buffers);
     finalBlob = new Blob([combined], { type: 'audio/mpeg' });
-    const blobUrl = URL.createObjectURL(finalBlob);
-    player.src = blobUrl;
+    player.src = URL.createObjectURL(finalBlob);
     audioWrap.style.display = 'flex';
     setProgress(100);
     setStatus(
-      chunks.length > 1
-        ? '✓ ' + chunks.length + ' chunks unidos — MP3 listo'
-        : '✓ Audio generado',
+      chunks.length > 1 ? '✓ ' + chunks.length + ' chunks unidos — MP3 listo' : '✓ Audio generado',
       'ok'
     );
+
     downloadAudio();
+    loadUsage(key); // actualizar barra de uso
 
   } catch(e) {
-    console.error('[TTS Error]', e);
-    const msg = e.message || String(e);
-    if (msg.startsWith('AUTH:')) {
-      setStatus(msg.replace('AUTH: ', ''), 'warn');
-    } else {
-      setStatus('Error: ' + msg, 'err');
-    }
+    console.error(e);
+    setStatus('Error: ' + (e.message || e), 'err');
     setProgress(0);
-    // Marcar chunk fallido
     Array.from(chunksRow.children).forEach(p => {
       if (p.classList.contains('active')) p.className = 'chunk-pill err-pill';
     });
@@ -453,7 +454,7 @@ function downloadAudio() {
   if (!finalBlob) return;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(finalBlob);
-  a.download = 'gostillmind_' + new Date().toISOString().slice(0, 10) + '.mp3';
+  a.download = 'gostillmind_' + new Date().toISOString().slice(0,10) + '.mp3';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
